@@ -1,0 +1,33 @@
+SAFEROUTE QUICK START (WINDOWS)
+
+1. Extract the SafeRoute project ZIP to a folder, for example Desktop\SafeRoute.
+2. Open that folder in VS Code and open Terminal > New Terminal (PowerShell).
+3. Run these commands in order:
+
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   streamlit run app.py
+
+If PowerShell blocks Activate.ps1, run this temporary, session-only command first:
+
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+
+Then activate the environment again. This does not change the machine-wide policy.
+
+OPTIONAL PRETRAINED AI MODEL
+
+To use the pretrained Sentence Transformer model, install:
+
+   pip install -r requirements-ai.txt
+
+The first model load may download model files into the local models folder. If the model is unavailable, the application uses its TF-IDF fallback. No model training is performed.
+
+JOURNEY PLANNER
+
+Open Accessibility Map > Plan Your Journey. Enter public place names or landmarks for the start and destination, select a pedestrian profile, confirm the matched locations, and calculate the walking route. SafeRoute highlights active, profile-relevant obstacle reports within 40 metres of the route.
+
+Journey Planner requires internet access for user-triggered Nominatim place lookup and FOSSGIS pedestrian routing. Use public landmarks, not sensitive private addresses. It shows an ordinary pedestrian route with nearby reported-obstacle warnings; it does not reroute around barriers or certify accessibility.
+
+All reports and uploaded photographs are stored locally. See README.md for details.
